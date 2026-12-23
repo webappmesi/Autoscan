@@ -1,0 +1,16 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller pillow pywin32
+      - run: pyinstaller --onefile --noconsole --name AutoScan --hidden-import win32com.client scan.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoScan
+          path: dist/AutoScan.exe
